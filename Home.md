@@ -1,4 +1,4 @@
-# MySQL Paradigms
+## MySQL Paradigms
 ### Local `SELECT_LEX` usage
 #### Usage schema
 ```c++
