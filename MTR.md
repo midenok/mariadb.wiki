@@ -32,4 +32,8 @@ MYSQL_TEST_DIR = /home/midenok/src/mariadb/trunk/src/mysql-test
 MYSQL_TMP_DIR = /home/midenok/src/mariadb/trunk/build/mysql-test/var/tmp/1
 MYSQL_UNIX_PORT = /home/midenok/src/mariadb/trunk/run/mysqld.sock
 ```
+
+```sql
+select ... into outfile 'load.data';
+```
 Data is stored to `$MYSQLTEST_VARDIR/mysqld.1/data/test/load.data`.
