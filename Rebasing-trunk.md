@@ -18,3 +18,7 @@ git rebase --onto base versioning-1.0.13
 ```
 git rebase -r -x ~/bin/calculate-deps.sh base
 ```
+5. Run final test and push
+```
+make -j8 && mtrv && mtrp && git pushf2
+```
