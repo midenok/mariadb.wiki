@@ -1,0 +1,16 @@
+1. Update `base` to new revision `mariadb-10.4.7`:
+```
+git co base
+git reset --hard mariadb-10.4.7
+git push
+```
+2. Increment tag
+```
+git tag versioning-1.0.14
+git push --tags
+```
+3. Rebase trunk onto new base
+```
+git co trunk
+git rebase --onto base versioning-1.0.13
+```
