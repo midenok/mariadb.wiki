@@ -14,3 +14,7 @@ git push --tags
 git co trunk
 git rebase --onto base versioning-1.0.13
 ```
+4. Update dependencies
+```
+git rebase -r -x ~/bin/calculate-deps.sh base
+```
