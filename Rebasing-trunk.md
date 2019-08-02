@@ -9,7 +9,7 @@ git push
 git tag versioning-1.0.14
 git push --tags
 ```
-3. Rebase trunk onto new base
+3. Rebase trunk onto new base, resolve conflicts
 ```
 git co trunk
 git rebase --onto base versioning-1.0.13
