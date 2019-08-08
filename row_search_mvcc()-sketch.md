@@ -155,4 +155,16 @@ idx_cond_failed:
 	goto normal_return;
 
 next_rec:
+
+	/*-------------------------------------------------------------*/
+	/* PHASE 5: Move the cursor to the next index record */
+
+	if (moves_up) {
+		btr_pcur_move_to_next_on_page(pcur);
+		goto rec_loop;
+	} else {
+		if (btr_pcur_move_to_prev(pcur, &mtr)) {
+			goto rec_loop;
+		}
+	}
 ```
