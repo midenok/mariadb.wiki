@@ -1,18 +1,4 @@
 ```c++
-/*
-rec_loop:
-
-next_rec:
-    store_position
-    inc_rec
-    if !already_locked
-	lock_rec
-	restore_position
-	goto next_rec
-    endif
-    wait_lock
-*/
-
 rec_loop:
 	/*-------------------------------------------------------------*/
 	/* PHASE 4: Look for matching records in a loop */
