@@ -1,3 +1,6 @@
+#### Interactive formatter
+https://zed0.co.uk/clang-format-configurator/
+
 ### Common config
 ```
 ---
