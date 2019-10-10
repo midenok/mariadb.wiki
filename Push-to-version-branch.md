@@ -1,0 +1,10 @@
+### Before push (!!!)
+Local full release build with all plugins and storages compiled by GCC.
+
+### Merge commits
+```
+git checkout mariadb/10.4
+git merge mariadb/bb-10.4-merge^2
+git checkout mariadb/bb-10.4-merge .
+git commit -m 'Merge 10.3 into 10.4'
+```
