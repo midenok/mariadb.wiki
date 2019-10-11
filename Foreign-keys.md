@@ -1,5 +1,7 @@
 ### Update cascade
 ```sql
+# This command makes this script idempotent
+drop table if exists c1;
 # "Parent" or "referenced" table
 create or replace table p1(id int primary key);
 insert into p1 values (1), (2);
