@@ -20,7 +20,14 @@ select * from c1;
 # But what could have been if there is no ON UPDATE CASCADE and we update parent?
 create or replace table c1(id int, foreign key (id) references p1(id));
 insert into c1 values (4);
+# Well, it's restricted because ON UPDATE RESTRICT clause is applied by default
 update p1 set id= id + 10;
+# So, if we really want to break consistency we can use ON UPDATE NO ACTION
+create or replace table c1(id int, foreign key (id) references p1(id) on update no action);
+insert into c1 values (4);
+# Now this is not prohibited
+update p1 set id= id + 10;
+# And finally we see that c1 points to non-existent record
 select * from p1;
 select * from c1;
 ```
