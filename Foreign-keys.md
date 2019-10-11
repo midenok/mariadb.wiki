@@ -17,4 +17,10 @@ update c1 set id= 2;
 update p1 set id= id + 2;
 # What is c1.id value do you think? It's 4 because it was 2 and we added 2. Now we know how it works.
 select * from c1;
+# But what could have been if there is no ON UPDATE CASCADE and we update parent?
+create or replace table c1(id int, foreign key (id) references p1(id));
+insert into c1 values (4);
+update p1 set id= id + 10;
+select * from p1;
+select * from c1;
 ```
