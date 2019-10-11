@@ -25,4 +25,4 @@ insert into c1 values (4);
 # Well, it's restricted because ON UPDATE RESTRICT clause is applied by default
 update p1 set id= id + 10;
 ```
-So, if we really want to break consistency do you think `ON UPDATE NO ACTION` can be used? No! Because it's the [same](https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html#foreign-keys-referential-actions) as RESTRICT! Ha-ha!
+So, if we really wanted to break the consistency do you think `ON UPDATE NO ACTION` can be used? No! Because it's the [same](https://dev.mysql.com/doc/refman/8.0/en/create-table-foreign-keys.html#foreign-keys-referential-actions) as RESTRICT! Ha-ha!
