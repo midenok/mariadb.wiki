@@ -17,3 +17,23 @@
 +       }
  };
 ```
+```c++
+  template<typename S>
+  S* lex_strdup(const S &src)
+  {
+    S *dst= (S *) alloc_root(&mem_root, sizeof(S));
+    if (!dst)
+      return NULL;
+    if (!src.str)
+    {
+      dst->str= NULL;
+      dst->length= 0;
+      return dst;
+    }
+    dst->str= (const char *) memdup_root(&mem_root, src.str, src.length + 1);
+    if (!dst->str)
+      return NULL;
+    dst->length= src.length;
+    return dst;
+  }
+```
