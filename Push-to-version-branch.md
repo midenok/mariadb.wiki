@@ -1,6 +1,10 @@
 ### Before push (!!!)
 Local full release build with all plugins and storages compiled by GCC.
 
+Update commit date:
+```
+LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --date "`date`"
+```
 ### Merge commits
 ```
 git checkout mariadb/10.4
