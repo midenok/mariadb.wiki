@@ -37,3 +37,23 @@
     return dst;
   }
 ```
+
+### Table_ident::memdup
+```c++
+  bool memdup(MEM_ROOT *mem_root)
+  {
+    if (db.length)
+    {
+      db.str= (const char *) memdup_root(mem_root, db.str, db.length + 1);
+      if (!db.str)
+        return true;
+    }
+    if (table.length)
+    {
+      table.str= (const char *) memdup_root(mem_root, table.str, table.length + 1);
+      if (!table.str)
+        return true;
+    }
+    return false;
+  }
+```
