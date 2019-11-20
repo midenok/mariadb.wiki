@@ -1,7 +1,7 @@
 ### Before push (!!!)
-Local full release build with all plugins and storages compiled by GCC.
-
-Update commit date:
+1. Local full release build with all plugins and storages compiled by GCC.
+2. Local small release build (no plugins).
+3. Update commit date:
 ```
 LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --date "`date`"
 ```
