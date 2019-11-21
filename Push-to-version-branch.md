@@ -1,7 +1,7 @@
 ### Before push (!!!)
 1. Local full release build with all plugins and storages compiled by GCC.
 2. Local small release build (no plugins).
-3. Make sure no submodule changes are in commit!
+3. Make sure no submodule changes are in commit (`--ignore-submodules=none` or `--ignore-submodules=dirty`)!
 4. Update commit date:
 ```
 LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --date "`date`"
