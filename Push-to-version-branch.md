@@ -4,7 +4,7 @@
 3. Make sure no submodule changes are in commit (`--ignore-submodules=none` or `--ignore-submodules=dirty`)!
 4. Update commit date:
 ```
-LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --date "`date`"
+LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --no-edit --date "`date`"
 ```
 ### Merge commits
 ```
