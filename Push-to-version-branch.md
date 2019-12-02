@@ -6,6 +6,10 @@
 ```
 LANG= GIT_COMMITTER_DATE="`date`" git commit --amend --no-edit --date "`date`"
 ```
+
+```
+git rebase -r -x "git desub && git touch" mariadb/10.3
+```
 ### Merge commits
 ```
 git checkout mariadb/10.4
