@@ -57,3 +57,5 @@
     return false;
   }
 ```
+### On performance schema
+`-DDISABLE_PSI_FILE` disables GDB-unfriendly wrappers, but Performance Schema stops working (f.ex. `performance_schema.events_waits_history_long`).
