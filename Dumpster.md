@@ -57,5 +57,44 @@
     return false;
   }
 ```
+### Check that vfield is part of key
+```diff
+diff --git a/sql/sql_bitmap.h b/sql/sql_bitmap.h
+index 02dc8198c7c..28833292c16 100644
+--- a/sql/sql_bitmap.h
++++ b/sql/sql_bitmap.h
+@@ -116,6 +116,15 @@ template <uint width> class Bitmap
+   {
+     return buffer[bit_index(n)] & bit_mask(n);
+   }
++  bool is_set() const
++  {
++    for (uint i= 0; i < ARRAY_ELEMENTS; ++i)
++    {
++      if (buffer[i] != 0)
++        return true;
++    }
++    return false;
++  }
+   void set_prefix(uint prefix_size)
+   {
+     set_if_smaller(prefix_size, width);
+diff --git a/storage/innobase/handler/handler0alter.cc b/storage/innobase/handler/handler0alter.cc
+index ceda6187374..ab0ba5b5d3d 100644
+--- a/storage/innobase/handler/handler0alter.cc
++++ b/storage/innobase/handler/handler0alter.cc
+@@ -1740,6 +1740,12 @@ instant_alter_column_possible(
+                }
+        }
+
++       for (Field **vf= altered_table->vfield; vf && *vf; vf++) {
++               if ((*vf)->part_of_key.is_set()) {
++                       return false;
++               }
++       }
++
+        return true;
+ }
+```
 ### On performance schema
 `-DDISABLE_PSI_FILE` disables GDB-unfriendly wrappers, but Performance Schema stops working (f.ex. `performance_schema.events_waits_history_long`).
