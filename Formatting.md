@@ -1,4 +1,31 @@
-#### Interactive formatter
+### Patch format
+1. Checkout commit C0
+2. Update `.clang-format`
+```bash
+cat <<EOF > storage/innobase/.clang-format
+AlwaysBreakAfterDefinitionReturnType: TopLevel
+AlwaysBreakAfterReturnType: TopLevel
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+SpaceBeforeAssignmentOperators: true
+UseTab: Always
+TabWidth: 8
+IndentWidth: 8
+ContinuationIndentWidth: 8
+BreakBeforeBinaryOperators: All
+PointerAlignment: Left
+BreakBeforeBraces: Custom
+ColumnLimit: 79
+BraceWrapping:
+  AfterFunction: true
+AccessModifierOffset: -8
+EOF
+```
+3. Make patch
+```
+git show -U0 HEAD storage/innobase|clang-format-diff -p1> ~/tmp/format.diff
+```
+### Interactive formatter
 https://zed0.co.uk/clang-format-configurator/
 
 ### Common config
