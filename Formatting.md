@@ -1,5 +1,8 @@
 ### Patch format
-1. Checkout commit C0
+1. Rebase interactive to commit C0
+```bash
+git rbi C0~
+```
 2. Update `.clang-format`
 ```bash
 cat <<EOF > storage/innobase/.clang-format
@@ -22,8 +25,20 @@ AccessModifierOffset: -8
 EOF
 ```
 3. Make patch
-```
+```bash
 git show -U0 HEAD storage/innobase|clang-format-diff -p1> ~/tmp/format.diff
+```
+4. Edit patch, delete extra hunks, save optionally to unique name
+```bash
+emacs ~/tmp/format.diff
+```
+5. Apply patch
+```bash
+patch -p0 < ~/tmp/format.diff
+```
+6. Continue rebase, fix conflicts
+```bash
+git rebase --cont
 ```
 ### Interactive formatter
 https://zed0.co.uk/clang-format-configurator/
