@@ -1,4 +1,28 @@
 ```c++
+struct st_my_thread_var
+{
+  int thr_errno;
+  mysql_cond_t suspend;
+  mysql_mutex_t mutex;
+  struct st_my_thread_var *next,**prev;
+  mysql_mutex_t * volatile current_mutex;
+  mysql_cond_t * volatile current_cond;
+  void *keycache_link;
+  void *keycache_file;
+  void *stack_ends_here;
+  safe_mutex_t *mutex_in_use;
+  pthread_t pthread_self;
+  my_thread_id id, dbug_id;
+  int volatile abort;
+  uint lock_type; /* used by conditional release the queue */
+  my_bool init;
+#ifndef DBUG_OFF
+  void *dbug;
+  char name[THREAD_NAME_SIZE+1];
+#endif
+};
+```
+```c++
 --- a/storage/innobase/include/data0data.h
 +++ b/storage/innobase/include/data0data.h
 @@ -545,6 +545,16 @@ struct dtuple_t {
