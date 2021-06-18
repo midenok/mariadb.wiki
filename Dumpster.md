@@ -122,3 +122,55 @@ index ceda6187374..ab0ba5b5d3d 100644
 ```
 ### On performance schema
 `-DDISABLE_PSI_FILE` disables GDB-unfriendly wrappers, but Performance Schema stops working (f.ex. `performance_schema.events_waits_history_long`).
+
+### make_backup_names()
+```c++
+static
+bool make_backup_name(THD *thd, TABLE_LIST *orig, TABLE_LIST *res)
+{
+  char res_name[NAME_LEN + 1];
+  static const LEX_CSTRING pre= { backup_file_prefix, strlen(backup_file_prefix) };
+  static const size_t name_trim= NAME_LEN - pre.length - 1 - 3;
+  strcpy(res_name, pre.str);
+  strncpy(res_name + pre.length, orig->table_name.str, name_trim);
+  size_t len= std::min(name_trim, orig->table_name.length + pre.length);
+  bzero(res_name + len, NAME_LEN - len + 1);
+  LEX_CSTRING n= { res_name, len };
+  for (int i= 0; i < 1000; ++i)
+  {
+    DBUG_ASSERT(strlen(res_name) == n.length);
+    if (!thd->mdl_context.is_lock_owner(MDL_key::TABLE, orig->db.str, res_name,
+                                        MDL_SHARED))
+    {
+      res->init_one_table(&orig->db, &n, &n, TL_WRITE);
+      if (thd->mdl_context.try_acquire_lock(&res->mdl_request))
+        return true;
+      if (res->mdl_request.ticket)
+      {
+        if (!ha_table_exists(thd, &res->db, &n))
+          break;
+        thd->mdl_context.set_lock_duration(res->mdl_request.ticket, MDL_EXPLICIT);
+        thd->mdl_context.release_lock(res->mdl_request.ticket);
+      }
+    }
+    n.length= sprintf(res_name + len, "-%d", i);
+    if (n.length < 1)
+      return true;
+    n.length+= len;
+  }
+  if (!res->mdl_request.ticket)
+    return true;
+  if (thd->mdl_context.upgrade_shared_lock(res->mdl_request.ticket, MDL_EXCLUSIVE,
+                                           thd->variables.lock_wait_timeout))
+    return true;
+  res->table_name.str= strmake_root(thd->mem_root,
+                                    LEX_STRING_WITH_LEN(res->table_name));
+  if (!res->table_name.str)
+  {
+    my_error(ER_OUT_OF_RESOURCES, MYF(0));
+    return true;
+  }
+  res->alias.str= res->table_name.str;
+  return false;
+}
+```
