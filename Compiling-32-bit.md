@@ -68,7 +68,10 @@ libxml2:i386
 ```
 ./BUILD/compile-pentium32-debug
 ```
-After it fails replace `x86_64-linux-gnu` with `i386-linux-gnu` in `CMakeCache.txt` and run
+After it fails
+### 4. Replace
+`x86_64-linux-gnu` with `i386-linux-gnu` in `CMakeCache.txt` and
+### 5. Run
 ```
 make -j10
 ```
