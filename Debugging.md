@@ -5,6 +5,20 @@ https://dev.mysql.com/doc/refman/5.7/en/dbug-package.html
 mtr --mysqld=--debug=d,ib_lock
 ```
 
+### Important breakpoints
+#### Replication
+```
+b MYSQL_BIN_LOG::write
+b THD::binlog_query
+b binlog_show_create_table
+```
+#### Common and errors
+```
+b mysql_parse
+b my_error
+b push_warning
+b Diagnostics_area::set_error_status
+```
 ### dbug_print_rec() for rec_t
 ```diff
 diff --git a/storage/innobase/ut/ut0ut.cc b/storage/innobase/ut/ut0ut.cc
