@@ -11,6 +11,7 @@ mtr --mysqld=--debug=d,ib_lock
 b MYSQL_BIN_LOG::write
 b THD::binlog_query
 b binlog_show_create_table
+b send_event_to_slave if event_type == ANNOTATE_ROWS_EVENT
 ```
 #### Common and errors
 ```
