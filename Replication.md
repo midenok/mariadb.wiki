@@ -4,6 +4,11 @@
 ```
 
 ### Notes
+Flush pending event
+```
+THD::binlog_flush_pending_rows_event
+(void) thd->binlog_flush_pending_rows_event(TRUE, TRUE)
+```
 On rollback pending rows events removed.
 ```c++
 #0  MYSQL_BIN_LOG::remove_pending_rows_event (this=0x22839c0 <mysql_bin_log>, thd=0x7f365c000d48, is_transactional=true) at ../src/sql/log.cc:6133
