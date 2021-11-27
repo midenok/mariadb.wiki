@@ -10,6 +10,7 @@ THD::binlog_flush_pending_rows_event
 (void) thd->binlog_flush_pending_rows_event(TRUE, TRUE)
 ```
 On rollback pending rows events removed.
+thd->binlog_remove_pending_rows_event(TRUE, is_transactional);
 ```c++
 #0  MYSQL_BIN_LOG::remove_pending_rows_event (this=0x22839c0 <mysql_bin_log>, thd=0x7f365c000d48, is_transactional=true) at ../src/sql/log.cc:6133
 #1  0x00000000008d8c82 in THD::binlog_remove_pending_rows_event (this=0x7f365c000d48, reset_stmt=true, is_transactional=true) at ../src/sql/sql_class.cc:7191
