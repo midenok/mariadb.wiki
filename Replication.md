@@ -2,6 +2,9 @@
 -- let $MYSQLD_DATADIR= `SELECT @@datadir`
 -- exec $MYSQL_BINLOG $MYSQLD_DATADIR/master-bin.000001
 ```
+### Replication tickets
+
+MDEV-16370
 
 ### Notes
 Flush pending event
