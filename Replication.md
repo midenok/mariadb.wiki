@@ -6,6 +6,16 @@
 
 MDEV-16370
 
+### Log_event flags
+```c++
+#define LOG_EVENT_BINLOG_IN_USE_F       0x1
+#define LOG_EVENT_THREAD_SPECIFIC_F 0x4
+#define LOG_EVENT_SUPPRESS_USE_F    0x8
+...
+```
+### Functions
+* Log_event::write_header()
+
 ### Notes
 Flush pending event
 ```
