@@ -15,6 +15,7 @@ MDEV-16370
 ```
 ### Functions
 * Log_event::write_header()
+* Rows_log_event::find_row()
 
 ### Notes
 Flush pending event
