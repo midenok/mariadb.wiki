@@ -13,7 +13,8 @@
 * get_next_partition_via_walking()
 
 #### get_part_iter_for_interval_via_mapping() functions
-* 
+* get_partition_id_range_for_endpoint()
+
 #### get_part_iter_for_interval_cols_via_map() functions
 * get_partition_id_cols_range_for_endpoint()
 
