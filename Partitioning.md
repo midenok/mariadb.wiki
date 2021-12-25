@@ -11,6 +11,10 @@
 #### get_part_iter_for_interval_cols_via_map() functions
 * get_partition_id_cols_range_for_endpoint()
 
+#### check_range_constants() functions
+* partition_info_compare_column_values()
+* Field_timestampf::cmp()
+
 ### Useful traces
 https://github.com/tempesta-tech/mariadb/issues/481
 ```c++
