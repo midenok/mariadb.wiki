@@ -1,6 +1,7 @@
 ### prune_partitions() functions
 * find_used_partitions()
 * vers_update_range_constants()
+* Item_cond_and::get_mm_tree()
 
 #### vers_update_range_constants() functions
 * check_range_constants()
