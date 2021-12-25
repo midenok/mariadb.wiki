@@ -1,3 +1,6 @@
+### prune_partitions() functions
+* vers_update_range_constants()
+
 ### Useful traces
 https://github.com/tempesta-tech/mariadb/issues/481
 ```c++
