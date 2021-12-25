@@ -15,6 +15,9 @@
 #### get_part_iter_for_interval_via_mapping() functions
 * get_partition_id_range_for_endpoint()
 
+#### get_partition_id_range_for_endpoint() functions
+* Item_func_unix_timestamp::val_int_endpoint()
+
 #### get_part_iter_for_interval_cols_via_map() functions
 * get_partition_id_cols_range_for_endpoint()
 
