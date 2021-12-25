@@ -7,6 +7,7 @@
 
 #### find_used_partitions() functions
 * get_part_iter_for_interval_cols_via_map()
+* mark_full_partition_used_no_parts()
 
 #### get_part_iter_for_interval_cols_via_map() functions
 * get_partition_id_cols_range_for_endpoint()
