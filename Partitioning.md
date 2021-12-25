@@ -1,5 +1,15 @@
 ### prune_partitions() functions
+* find_used_partitions()
 * vers_update_range_constants()
+
+#### vers_update_range_constants() functions
+* check_range_constants()
+
+#### find_used_partitions() functions
+* get_part_iter_for_interval_cols_via_map()
+
+#### get_part_iter_for_interval_cols_via_map() functions
+* get_partition_id_cols_range_for_endpoint()
 
 ### Useful traces
 https://github.com/tempesta-tech/mariadb/issues/481
