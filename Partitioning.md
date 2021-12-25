@@ -24,3 +24,4 @@ https://github.com/tempesta-tech/mariadb/issues/97
 #8  0x00000000006c658f in mysql_execute_command (thd=0x7fffb6816070) at /home/midenok/src/mariadb/midenok/src/sql/sql_parse.cc:3881
 #9  0x00000000006d0aa8 in mysql_parse (thd=0x7fffb6816070, rawbuf=0x7fffb6860088 "create or replace table t3 (x int) with system versioning engine myisam partition by range (x) (     partition p0 values less than (3),     partition p1 values less than (6),     partition p2 values less than (9),     partition p3 values less than (maxvalue))", length=0x103, parser_state=0x7ffff7f52690, is_com_multi=0x0, is_next_command=0x0) at /home/midenok/src/mariadb/midenok/src/sql/sql_parse.cc:7799
 ```
+[More issues on check_range_constants()](https://github.com/tempesta-tech/mariadb/issues?q=is%3Aissue+check_range_constants+is%3Aclosed)
