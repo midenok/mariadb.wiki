@@ -1,4 +1,4 @@
-
+### Just stacks
 ```c++
 #0  quick_range_seq_next (rseq=0x7fa398026910, range=0x7fa39801fe88) at ../src/sql/opt_range_mrr.cc:397
 #1  0x00000000009d0374 in handler::multi_range_read_next (this=0x7fa39801fd90, range_info=0x7fa3a9835088) at ../src/sql/multi_range_read.cc:296
