@@ -1,3 +1,21 @@
+### Get handler from (part_id, subpart_id)
+```c++
+      uint32 sf, sa; /* subpartition factor and subpartition addition */
+      if (sub_elem)
+      {
+        DBUG_ASSERT(part_info->num_subparts);
+        sf= part_info->num_subparts;
+        sa= sub_elem->id;
+      }
+      else
+      {
+        DBUG_ASSERT(!part_info->num_subparts);
+        sf= 1;
+        sa= 0;
+      }
+      handler **files= ((ha_partition *)(table->file))->get_child_handlers();
+      handler *file= files[part_elem->id * sf + sa];
+```
 ### prune_partitions() functions
 * find_used_partitions()
 * vers_update_range_constants()
