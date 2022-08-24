@@ -174,3 +174,76 @@ bool make_backup_name(THD *thd, TABLE_LIST *orig, TABLE_LIST *res)
   return false;
 }
 ```
+
+### Dump values in InnoDB SQL
+```diff
+diff --git a/storage/innobase/row/rename_constraint_ids.sql b/storage/innobase/row/rename_constraint_ids.sql
+index 408f89e4a95..3c344d045c2 100644
+--- a/storage/innobase/row/rename_constraint_ids.sql
++++ b/storage/innobase/row/rename_constraint_ids.sql
+@@ -10,6 +10,10 @@ R"===(PROCEDURE RENAME_CONSTRAINT_IDS () IS
+   id_len INT;
+   offset INT;
+   found INT;
++
++  DECLARE FUNCTION my_func;
++  DECLARE CURSOR c IS
++  SELECT INSTR(ID, ')===" "\xFF" R"===(') FROM SYS_FOREIGN;
+   BEGIN
+   found := 1;
+   old_db_name_len := INSTR(:old_table_name, '/')-1;
+@@ -69,4 +73,13 @@ R"===(PROCEDURE RENAME_CONSTRAINT_IDS () IS
+   WHERE REF_NAME = :old_table_name
+     AND TO_BINARY(REF_NAME)
+       = TO_BINARY(:old_table_name);
++
++  OPEN c;
++WHILE 1 = 1 LOOP
++  FETCH c INTO my_func();
++  IF c % NOTFOUND THEN
++    EXIT;
++  END IF;
++END LOOP;
++CLOSE c;
+ END;)==="
+diff --git a/storage/innobase/row/row0mysql.cc b/storage/innobase/row/row0mysql.cc
+index 396816abb45..68e39e98ba7 100644
+--- a/storage/innobase/row/row0mysql.cc
++++ b/storage/innobase/row/row0mysql.cc
+@@ -2540,6 +2540,25 @@ row_delete_constraint(
+        return(err);
+ }
+
++static
++ibool
++my_funx(
++       void*           row,            /*!< in: sel_node_t* */
++       void*           user_arg)       /*!< in: pointer to ib_vector_t */
++{
++       sel_node_t*     sel_node;
++       que_node_t*     exp;
++       dfield_t*       dfield;
++       fts_string_t    str;
++
++       sel_node = static_cast<sel_node_t*>(row);
++       exp = sel_node->select_list;
++
++       dfield = que_node_get_val(exp);
++       return(TRUE);
++}
++
++
+ /*********************************************************************//**
+ Renames a table for MySQL.
+ @return error code or DB_SUCCESS */
+@@ -2733,6 +2752,9 @@ row_rename_table_for_mysql(
+                pars_info_add_int4_literal(info, "new_is_tmp",
+                                           (fk == RENAME_FK) && new_is_tmp);
+
++       pars_info_bind_function(info, "my_func", my_funx, 0);
++
++
+                err = que_eval_sql(
+                        info,
+ #include "rename_constraint_ids.sql"
+```
