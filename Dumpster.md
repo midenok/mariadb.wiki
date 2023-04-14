@@ -247,3 +247,17 @@ index 396816abb45..68e39e98ba7 100644
                         info,
  #include "rename_constraint_ids.sql"
 ```
+### rec_printer for human unfriendly row printing
+```diff
+--- storage/innobase/lock/lock0lock.cc
++++ storage/innobase/lock/lock0lock.cc
+@@ -4487,6 +4487,8 @@ static void lock_rec_print(FILE* file, const lock_t* lock, mtr_t& mtr)
+
+                        putc(' ', file);
+                        rec_print_new(file, rec, offsets);
++                       rec_printer r(rec, offsets);
++                       fprintf(file, "\n%s", r.str().c_str());
+                }
+
+                putc('\n', file);
+```
