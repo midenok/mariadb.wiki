@@ -60,11 +60,8 @@ thd->binlog_remove_pending_rows_event(TRUE, is_transactional);
 #5  0x0000557fead00011 in Rows_log_event::write_data_body (this=0x7fb0b001b848) at ../src/sql/log_event.cc:11996
 #6  0x0000557fead09a1a in Log_event::write (this=0x7fb0b001b848) at ../src/sql/log_event.h:1391
 #7  0x0000557feacdb79a in Log_event_writer::write (this=0x7fb0a86f1ea0, ev=0x7fb0b001b848) at ../src/sql/log_event.h:5244
-#8  0x0000557feacc954b in MYSQL_BIN_LOG::flush_and_set_pending_rows_event (this=0x557fec0c3938 <mysql_bin_log>, thd=0x7fb0b0001f48, event=0x0, is_transactional=true)
-    at ../src/sql/log.cc:6008
+#8  0x0000557feacc954b in MYSQL_BIN_LOG::flush_and_set_pending_rows_event (this=0x557fec0c3938 <mysql_bin_log>, thd=0x7fb0b0001f48, event=0x0, is_transactional=true) at ../src/sql/log.cc:6008
 #9  0x0000557fea777311 in THD::binlog_flush_pending_rows_event (this=0x7fb0b0001f48, stmt_end=true, is_transactional=true) at ../src/sql/sql_class.cc:7075
-#10 0x0000557fea777d55 in THD::binlog_query (this=0x7fb0b0001f48, qtype=THD::ROW_QUERY_TYPE, query_arg=0x7fb0b0013340 "insert into andre_main values (1, now())", query_len=40,
-    is_trans=true, direct=false, suppress_use=false, errcode=0) at ../src/sql/sql_class.cc:7360
-#11 0x0000557fea79802c in mysql_insert (thd=0x7fb0b0001f48, table_list=0x7fb0b0013448, fields=..., values_list=..., update_fields=..., update_values=..., duplic=DUP_ERROR, ignore=false)
-    at ../src/sql/sql_insert.cc:1216
+#10 0x0000557fea777d55 in THD::binlog_query (this=0x7fb0b0001f48, qtype=THD::ROW_QUERY_TYPE, query_arg=0x7fb0b0013340 "insert into andre_main values (1, now())", query_len=40, is_trans=true, direct=false, suppress_use=false, errcode=0) at ../src/sql/sql_class.cc:7360
+#11 0x0000557fea79802c in mysql_insert (thd=0x7fb0b0001f48, table_list=0x7fb0b0013448, fields=..., values_list=..., update_fields=..., update_values=..., duplic=DUP_ERROR, ignore=false) at ../src/sql/sql_insert.cc:1216
 ```
