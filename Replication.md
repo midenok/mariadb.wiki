@@ -38,24 +38,14 @@ thd->binlog_remove_pending_rows_event(TRUE, is_transactional);
 
 ### Write statement event
 ```c++
-#0  Log_event_writer::write_data (this=0x7fb0a86f1800,
-    pos=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning",
-    len=152) at ../src/sql/log_event.cc:1697
-#1  0x0000557fead08be9 in Log_event::write_data (this=0x7fb0a86f1f90,
-    buf=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning",
-    data_length=152) at ../src/sql/log_event.h:1380
-#2  0x0000557fead08c25 in Log_event::write_data (this=0x7fb0a86f1f90,
-    buf=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning",
-    data_length=152) at ../src/sql/log_event.h:1382
+#0  Log_event_writer::write_data (this=0x7fb0a86f1800, pos=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", len=152) at ../src/sql/log_event.cc:1697
+#1  0x0000557fead08be9 in Log_event::write_data (this=0x7fb0a86f1f90, buf=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", data_length=152) at ../src/sql/log_event.h:1380
+#2  0x0000557fead08c25 in Log_event::write_data (this=0x7fb0a86f1f90, buf=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", data_length=152) at ../src/sql/log_event.h:1382
 #3  0x0000557feace7656 in Query_log_event::write (this=0x7fb0a86f1f90) at ../src/sql/log_event.cc:4274
 #4  0x0000557feacdb79a in Log_event_writer::write (this=0x7fb0a86f1800, ev=0x7fb0a86f1f90) at ../src/sql/log_event.h:5244
-#5  0x0000557feacc6e7b in MYSQL_BIN_LOG::write_event (this=0x557fec0c3938 <mysql_bin_log>, ev=0x7fb0a86f1f90, cache_data=0x0, file=0x557fec0c3cd8 <mysql_bin_log+928>)
-    at ../src/sql/log.cc:5355
+#5  0x0000557feacc6e7b in MYSQL_BIN_LOG::write_event (this=0x557fec0c3938 <mysql_bin_log>, ev=0x7fb0a86f1f90, cache_data=0x0, file=0x557fec0c3cd8 <mysql_bin_log+928>) at ../src/sql/log.cc:5355
 #6  0x0000557feaccb1bd in MYSQL_BIN_LOG::write (this=0x557fec0c3938 <mysql_bin_log>, event_info=0x7fb0a86f1f90, with_annotate=0x0) at ../src/sql/log.cc:6531
-#7  0x0000557fea7780a2 in THD::binlog_query (this=0x7fb0b0001f48, qtype=THD::STMT_QUERY_TYPE,
-    query_arg=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", query_len=152, is_trans=false, direct=false, suppress_use=false, errcode=0) at ../src/sql/sql_class.cc:7444
-#8  0x0000557fea8e5bc1 in write_bin_log (thd=0x7fb0b0001f48, clear_error=true,
-    query=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning",
-    query_length=152, is_trans=false) at ../src/sql/sql_table.cc:1993
+#7  0x0000557fea7780a2 in THD::binlog_query (this=0x7fb0b0001f48, qtype=THD::STMT_QUERY_TYPE, query_arg=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", query_len=152, is_trans=false, direct=false, suppress_use=false, errcode=0) at ../src/sql/sql_class.cc:7444
+#8  0x0000557fea8e5bc1 in write_bin_log (thd=0x7fb0b0001f48, clear_error=true, query=0x7fb0b0013340 "create table andre_main (\nid int(11) not null auto_increment,\nprocessdate datetime default null,\nprimary key (id)\n) engine=innodb with system versioning", query_length=152, is_trans=false) at ../src/sql/sql_table.cc:1993
 #9  0x0000557fea8ed7af in mysql_create_table (thd=0x7fb0b0001f48, create_table=0x7fb0b0013540, create_info=0x7fb0a86f25f8, alter_info=0x7fb0a86f2540) at ../src/sql/sql_table.cc:5488
 ```
