@@ -26,7 +26,7 @@ EOF
 ```
 3. Make patch
 ```bash
-git show -U0 --no-color HEAD storage/innobase|clang-format-diff -p0> ~/tmp/format.diff
+git show -U0 --no-color HEAD storage/innobase|clang-format-diff -p0> /tmp/format.diff
 ```
 4. Edit patch, delete extra hunks, save optionally to unique name
 ```bash
