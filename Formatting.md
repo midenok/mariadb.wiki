@@ -165,6 +165,7 @@ UseTab:          Never
 ```
 ### InnoDB
 ```
+cat << EOF > storage/innobase/.clang-format
 AlwaysBreakAfterDefinitionReturnType: TopLevel
 AlwaysBreakAfterReturnType: TopLevel
 AlignConsecutiveAssignments: true
@@ -180,6 +181,7 @@ BreakBeforeBraces: Custom
 BraceWrapping:
   AfterFunction: true
 AccessModifierOffset: -8
+EOF
 ```
 ### Emacs for InnoDB
 ```
