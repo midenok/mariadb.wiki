@@ -4,7 +4,7 @@ https://dev.mysql.com/doc/refman/5.7/en/dbug-package.html
 
 mtr --mysqld=--debug=d,ib_lock
 ```
-### ASAN supporessions
+### ASAN suppressions
 ```bash
 export ASAN_OPTIONS=suppressions=/tmp/supp
 cat > /tmp/supp << EOF
@@ -14,6 +14,9 @@ interceptor_via_fun:regerror
 interceptor_via_fun:regfree
 EOF
 ```
+
+### MSAN
+https://jira.mariadb.org/browse/MDEV-20377
 
 ### Important breakpoints
 #### Replication
