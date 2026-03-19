@@ -174,3 +174,12 @@ class ReverseSource(gdb.Command):
                     break
 ReverseSource()
 ```
+### Binary compare
+```
+vimdiff <(bxxd /home/midenok/src/mariadb/10.6b/build/mysql-test/var/log/bug.37275-2/mysqld.1/data/test/t3.frm) <(bxxd /home/midenok/src/mariadb/10.6b/build/mysql-test/var/log/bug.37275-2/mysqld.1/data/test/t4.frm)
+
+$ cat /home/midenok/bin/bxxd
+#!/bin/bash
+xxd -g1 "$@" | cut -c1-57
+```
+```
