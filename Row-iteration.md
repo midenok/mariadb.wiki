@@ -1,4 +1,5 @@
 ### Useful examples
+#### Table/index scan
 ```c++
 bool mysql_ha_read(THD *thd, TABLE_LIST *tables,
                    enum enum_ha_read_modes mode, const char *keyname,
@@ -28,7 +29,7 @@ bool mysql_ha_read(THD *thd, TABLE_LIST *tables,
       }
 ...
 ```
-
+#### Index seek
 ```c++
 int handler::check_duplicate_long_entry_key(const uchar *new_rec, uint key_no)
 {
