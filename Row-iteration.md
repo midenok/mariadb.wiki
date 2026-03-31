@@ -82,7 +82,7 @@ end:
   DBUG_RETURN(result);
 }
 ```
-#### select->quick
+#### How to select columns (see function code for select->quick)
 ```c++
 static ha_rows find_all_keys(THD *thd, Sort_param *param, SQL_SELECT *select,
                              SORT_INFO *fs_info,
