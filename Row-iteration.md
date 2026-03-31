@@ -82,3 +82,24 @@ end:
   DBUG_RETURN(result);
 }
 ```
+#### select->quick
+```c++
+static ha_rows find_all_keys(THD *thd, Sort_param *param, SQL_SELECT *select,
+                             SORT_INFO *fs_info,
+                             IO_CACHE *buffpek_pointers,
+                             IO_CACHE *tempfile,
+                             Bounded_queue<uchar, uchar> *pq,
+                             ha_rows *found_rows)
+{
+...
+  save_read_set=  sort_form->read_set;
+  save_write_set= sort_form->write_set;
+
+  /* Set up temporary column read map for columns used by sort */
+  DBUG_ASSERT(save_read_set != &sort_form->tmp_set);
+  bitmap_clear_all(&sort_form->tmp_set);
+  sort_form->column_bitmaps_set(&sort_form->tmp_set, &sort_form->tmp_set);
+...
+  sort_form->file->column_bitmaps_signal();
+}
+```
