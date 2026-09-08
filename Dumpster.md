@@ -1,3 +1,12 @@
+### Push warning once
+```c++
+    if (!thd->get_stmt_da()->has_sql_condition(WARN_VERS_SLOW_ROW_END))
+      push_warning_printf(thd, Sql_condition::WARN_LEVEL_NOTE,
+                          WARN_VERS_SLOW_ROW_END,
+                          ER_THD(thd, WARN_VERS_SLOW_ROW_END),
+                          s->table_name.str);
+```
+### Untitled
 ```c++
 struct st_my_thread_var
 {
